@@ -1,0 +1,37 @@
+
+# Definition for a binary tree node.
+# class TreeNode(object):
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+
+class Solution(object):
+    def pathSum(self, root, targetSum):
+
+        prefix = {0: 1}
+
+        def dfs(node, curr_sum):
+
+            if not node:
+                return 0
+
+            curr_sum += node.val
+
+            # Find how many previous prefix sums
+            # can form the required target sum
+            count = prefix.get(curr_sum - targetSum, 0)
+
+            # Store current prefix sum
+            prefix[curr_sum] = prefix.get(curr_sum, 0) + 1
+
+            # Explore left and right children
+            count += dfs(node.left, curr_sum)
+            count += dfs(node.right, curr_sum)
+
+            # Backtracking: remove current prefix sum
+            prefix[curr_sum] -= 1
+
+            return count
+
+        return dfs(root, 0)
